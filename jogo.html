@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chute ao Gol</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+}
+
+/* Campo */
+#campo{
+    width:100vw;
+    height:100vh;
+    position:relative;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #2e8b57 0px,
+        #2e8b57 80px,
+        #32965f 80px,
+        #32965f 160px
+    );
+}
+
+/* Linha central */
+#campo::before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border:4px solid rgba(255,255,255,.8);
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Gol */
+#gol{
+    position:absolute;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:320px;
+    height:180px;
+
+    border:8px solid white;
+    border-bottom:none;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,.4) 0,
+        rgba(255,255,255,.4) 2px,
+        transparent 2px,
+        transparent 25px
+    ),
+    repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.4) 0,
+        rgba(255,255,255,.4) 2px,
+        transparent 2px,
+        transparent 25px
+    );
+
+    border-radius:10px 10px 0 0;
+}
+
+/* Área do gol */
+#area{
+    position:absolute;
+    top:40px;
+    left:50%;
+    transform:translateX(-50%);
+    width:600px;
+    height:300px;
+    border:4px solid rgba(255,255,255,.8);
+}
+
+/* Bola */
+#bola{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:70px;
+    height:70px;
+    font-size:65px;
+    cursor:pointer;
+
+    transition:1s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Mensagem */
+#msg{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    font-size:50px;
+    font-weight:bold;
+    color:#ffeb3b;
+    text-shadow:3px 3px 8px black;
+}
+
+/* Placar */
+#placar{
+    position:absolute;
+    right:20px;
+    top:20px;
+    background:black;
+    color:white;
+    padding:10px 20px;
+    border-radius:10px;
+    font-size:24px;
+}
+</style>
+</head>
+<body>
+
+<div id="campo">
+
+    <div id="msg"></div>
+
+    <div id="placar">
+        Gols: <span id="gols">0</span>
+    </div>
+
+    <div id="area"></div>
+
+    <div id="gol"></div>
+
+    <div id="bola">⚽</div>
+
+</div>
+
+<script>
+
+const bola = document.getElementById("bola");
+const gol = document.getElementById("gol");
+const msg = document.getElementById("msg");
+const golsTxt = document.getElementById("gols");
+
+let gols = 0;
+
+document.addEventListener("click",(e)=>{
+
+    bola.style.left = (e.clientX - 35) + "px";
+    bola.style.top = (e.clientY - 35) + "px";
+
+    bola.style.transform =
+    "translateX(0) rotate(1080deg) scale(0.7)";
+
+    setTimeout(verificarGol,900);
+});
+
+function verificarGol(){
+
+    const b = bola.getBoundingClientRect();
+    const g = gol.getBoundingClientRect();
+
+    if(
+        b.left > g.left &&
+        b.right < g.right &&
+        b.top > g.top &&
+        b.bottom < g.bottom
+    ){
+
+        gols++;
+        golsTxt.textContent = gols;
+
+        msg.innerHTML = "⚽ GOOOOOOOL ⚽";
+
+        setTimeout(()=>{
+            msg.innerHTML = "";
+        },2000);
+
+        reiniciar();
+    }
+}
+
+function reiniciar(){
+
+    setTimeout(()=>{
+
+        bola.style.transition = "0s";
+
+        bola.style.left = "50%";
+        bola.style.bottom = "80px";
+        bola.style.top = "";
+        bola.style.transform = "translateX(-50%)";
+
+        setTimeout(()=>{
+            bola.style.transition =
+            "1s cubic-bezier(.2,.8,.2,1)";
+        },50);
+
+    },1200);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Futebol</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #0066ff,
+        #00a2ff,
+        #0080ff
+    );
+
+    overflow:hidden;
+}
+
+/* Bolas decorativas */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+}
+
+body::before{
+    width:300px;
+    height:300px;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    width:250px;
+    height:250px;
+    bottom:-80px;
+    right:-80px;
+}
+
+/* Card */
+.login{
+    width:380px;
+
+    backdrop-filter:blur(12px);
+
+    background:rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+/* Bola */
+.bola{
+    font-size:90px;
+    margin-bottom:10px;
+
+    animation:girar 8s linear infinite;
+}
+
+@keyframes girar{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+h1{
+    color:white;
+    margin-bottom:25px;
+}
+
+/* Inputs */
+.input-box{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#b6ffb6;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
+}
+
+input:focus{
+    transform:scale(1.03);
+    box-shadow:0 0 15px #7cff7c;
+}
+
+/* Botão */
+button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#28a745;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    background:#1f8b39;
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+.subtitulo{
+    color:white;
+    opacity:.9;
+    margin-bottom:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="login">
+
+    <div class="bola">⚽</div>
+
+    <h1>Futebol Challenge</h1>
+
+    <p class="subtitulo">
+        Entre e marque muitos gols!
+    </p>
+
+    <div class="input-box">
+        <input type="text" placeholder="Seu nome">
+    </div>
+
+    <div class="input-box">
+        <input type="text" placeholder="Login">
+    </div>
+
+    <button onclick="entrar()">
+        Entrar
+    </button>
+
+</div>
+
+<script>
+function entrar(){
+    window.location.href = "jogo.html";
+}
+</script>
+
+</body>
+</html>
